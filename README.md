@@ -1,7 +1,7 @@
 # wheel-ahorra
 
 Marketplace de comercios de Wheelwright, Santa Fe, sobre Odoo 19 Community.
-Versión actual del módulo: **19.0.3.3.0**.
+Versión actual del módulo: **19.0.3.11.0**.
 
 ## Funciones implementadas
 
@@ -62,6 +62,13 @@ validación manual. El registro de cobro es operativo: no genera pagos contables
 conciliación bancaria ni facturas. Las liquidaciones calculan productos y comisión y registran el pago al local; no realizan transferencias ni generan asientos contables.
 Las devoluciones posteriores al retiro todavía no tienen un circuito implementado.
 
+## Administración integrada
+
+El portal de administración incorpora listas con búsqueda, filtros y paginación, formularios y acciones para comercios, productos, catálogo, preparaciones, pedidos/reparto, repartidores, ofertas, cobros y liquidaciones. Reutiliza los controles del módulo y conserva las aplicaciones generales de Odoo como acceso secundario.
+
+- [Gestión operativa dentro del portal](docs/funcionalidades/GESTION_PORTAL_ADMINISTRADOR.md)
+- [Inicio personalizado del administrador](docs/funcionalidades/PORTAL_ADMINISTRADOR.md)
+
 ## Documentos de producto y lanzamiento
 
 - [Portal propio del comercio](docs/funcionalidades/PORTAL_PROPIO_COMERCIOS.md)
@@ -75,3 +82,14 @@ El directorio `frontend` conserva un prototipo estático anterior; la aplicació
 - No almacenar credenciales ni respaldos de bases en Git.
 - Validar en desarrollo antes de desplegar; no modificar producción al probar.
 - Trabajar mediante ramas y pull requests.
+
+- [Recuperación de sesión, dueño y publicación](docs/funcionalidades/MEJORAS_EXPERIENCIA.md)
+
+- [Avisos privados de compras, comercio y reparto](docs/funcionalidades/AVISOS_PORTALES.md)
+
+- [Incidencias, cupos y preparación de producción](docs/funcionalidades/INCIDENCIAS_CUPOS_Y_PRODUCCION.md)
+
+- [Toma directa de repartos y retiro conjunto](docs/funcionalidades/TOMA_DIRECTA_REPARTOS.md)
+
+- [Efectivo y vuelto por pedido](docs/funcionalidades/EFECTIVO_POR_PEDIDO.md)
+- [Plazos y alertas de preparación](docs/funcionalidades/PLAZOS_PREPARACION.md)

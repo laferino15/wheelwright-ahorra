@@ -39,3 +39,7 @@ tests/local/RESULTADO_JORNADA.md
 /type
 # Salidas de cargas locales
 /scripts/local/productos_demo_ofertas.json
+
+# Copias privadas de operación
+backups-locales/
+*.zip.partial

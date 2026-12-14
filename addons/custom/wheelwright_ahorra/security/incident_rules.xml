@@ -1,0 +1,6 @@
+<odoo>
+ <record id="incident_company_rule" model="ir.rule"><field name="name">Incidencias: compañías habilitadas</field><field name="model_id" ref="model_wah_incident"/><field name="domain_force">[('company_id','in',company_ids)]</field></record>
+ <record id="incident_own_rule" model="ir.rule"><field name="name">Incidencias: solo mis reportes</field><field name="model_id" ref="model_wah_incident"/><field name="groups" eval="[(4,ref('base.group_portal')),(4,ref('base.group_user'))]"/><field name="domain_force">[('reporter_id','=',user.id)]</field></record>
+ <record id="incident_manager_rule" model="ir.rule"><field name="name">Incidencias: administración</field><field name="model_id" ref="model_wah_incident"/><field name="groups" eval="[(4,ref('product.group_product_manager'))]"/><field name="domain_force">[(1,'=',1)]</field></record>
+ <record id="capacity_company_rule" model="ir.rule"><field name="name">Cupos: compañías habilitadas</field><field name="model_id" ref="model_wah_delivery_capacity"/><field name="domain_force">[('company_id','in',company_ids)]</field></record>
+</odoo>

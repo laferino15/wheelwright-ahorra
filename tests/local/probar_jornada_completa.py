@@ -16,7 +16,7 @@ from odoo import api
 from odoo.exceptions import ValidationError
 
 assert env.cr.dbname == 'wheelwright_ahorra_dev'
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(r'C:\Users\LaferinoX\Desktop\wheelwright_actualizacion')
 BASE = 'http://127.0.0.1:8070'
 TOKEN = secrets.token_hex(5)
 started = time.monotonic()
@@ -108,7 +108,8 @@ def cod_confirm(session, order):
     jsonrpc(session, f'/shop/payment/transaction/{order.id}', {
         'access_token':token,'provider_id':provider.id,'payment_method_id':method.id,
         'token_id':None,'amount':order.amount_total,'flow':'redirect','tokenization_requested':False,
-        'landing_route':'/shop/payment/validate'})
+        'landing_route':'/shop/payment/validate','wah_checkout_order_id':order.id,
+        'wah_checkout_total':str(order.amount_total),'wah_cash_tendered':order.amount_total})
     refresh(); transaction = order.transaction_ids.sorted('id')[-1]
     response = session.post(BASE+'/payment/custom/process', data={'reference':transaction.reference}, allow_redirects=False, timeout=30)
     assert response.status_code == 303 or response.status_code == 302
@@ -193,7 +194,7 @@ try:
         refresh(); partners|=store.partner_id
         for j in range(2):
             _,tree=get(seller,'/mi-comercio/productos/nuevo')
-            photo=ROOT/'fixtures'/(['milanesas.png','pan.png','tarta.png'][i])
+            photo=ROOT/'catalogo_imagenes'/(['milanesas.png','pan.png','tarta.png'][i])
             response=seller.post(BASE+'/mi-comercio/productos/nuevo', data={'csrf_token':csrf(tree),
                 'name':f'PRUEBA JORNADA {TOKEN} {i}-{j}','presentation':'unidad','description':'SIMULACION - NO COMPRAR',
                 'category_id':str(category),'price':'100','available':'1','stock_tracking':'1','stock_quantity':'2' if i==2 and j==1 else '6','intent':'submit'},

@@ -49,8 +49,8 @@ class ScheduledCheckout(WebsiteSale):
         if request.httprequest.method == 'POST' and post.get('action') != 'refresh':
             if not raw_date:
                 error = 'Elegí la fecha de entrega.'
-            if not error and not order._wah_window_is_available(day, selected):
-                error = 'Esa franja no está disponible. Elegí una que todavía no haya comenzado.'
+            if not error and not (order._wah_window_is_available(day, selected) and order._wah_slot_free(day, selected)):
+                error = 'Esa franja está completa, cerrada o ya comenzó. Elegí otra fecha u horario.'
             if not error:
                 try:
                     with request.env.cr.savepoint():
@@ -59,7 +59,7 @@ class ScheduledCheckout(WebsiteSale):
                     return request.redirect('/shop/payment')
                 except UserError as exc:
                     error = str(exc)
-        windows = [(key, label, order._wah_window_is_available(day, key)) for key, label in WINDOWS]
+        windows = [(key, label, order._wah_window_is_available(day, key) and order._wah_slot_free(day, key)) for key, label in WINDOWS]
         return request.render('wheelwright_ahorra.delivery_window_checkout', {
             'website_sale_order': order, 'day': day.isoformat(), 'today': today.isoformat(),
             'windows': windows, 'has_windows': any(item[2] for item in windows), 'day_label': day.strftime('%d/%m/%Y'),

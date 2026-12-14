@@ -49,15 +49,16 @@ try:
     b=order.wah_preparation_ids.filtered(lambda p:p.merchant_id==stores[1]).with_user(users[1])
     denied(a.action_request_pickup)
     denied(lambda:b.with_user(users[0]).action_request_pickup(),AccessError)
-    a.action_start();a.action_ready();a.action_request_pickup()
-    event_count=len(order.wah_route_event_ids)
-    a.action_request_pickup();assert len(order.wah_route_event_ids)==event_count
-    b.action_start();b.action_ready();b.action_request_pickup()
-    assert a.pickup_requested_by==users[0] and b.pickup_requested_by==users[1]
+    a.action_start();a.action_ready();denied(a.action_request_pickup)
+    b.action_start();b.action_ready();denied(b.action_request_pickup)
     denied(a.action_merchant_handoff)
     couriers=env['wah.courier'].with_user(manager).create([{'name':'REPARTIDOR FICTICIO '+str(i),'phone':'000000','user_id':users[i+2].id} for i in range(2)])
     admin=order.with_user(manager)
     admin.write({'wah_courier_id':couriers[0].id});admin.action_wah_assign()
+    a.action_request_pickup();event_count=len(order.wah_route_event_ids)
+    a.action_request_pickup();assert len(order.wah_route_event_ids)==event_count
+    b.action_request_pickup()
+    assert a.pickup_requested_by==users[0] and b.pickup_requested_by==users[1]
     courier=order.with_user(users[2])
     denied(lambda:order.with_user(users[3])._wah_courier_summary(site),AccessError)
     denied(lambda:order.with_user(users[4])._wah_courier_summary(site),AccessError)
@@ -68,7 +69,7 @@ try:
     assert summary['customer']==users[4].partner_id.name
     html=render_fragment('courier_route_detail',{'route':summary,'error':False,'updated':False},users[2],site)
     assert 'Aceptar recorrido' in html and 'DESTINO FICTICIO' in html
-    merchant_html=render_fragment('merchant_preparation_detail',{'preparation':a,'updated':False,'error':False,'pickup_info':{'courier':couriers[0].name,'phone':'000','assigned':True}},users[0],site)
+    merchant_html=render_fragment('merchant_preparation_detail',{'preparation':a,'updated':False,'error':False,'pickup_info':{'courier':couriers[0].name,'phone':'000','assigned':True,**order._wah_pickup_readiness()}},users[0],site)
     assert 'Confirmar entrega al repartidor' in merchant_html
     courier._wah_courier_action(site,'accept')
     assert order.wah_courier_accepted_at
