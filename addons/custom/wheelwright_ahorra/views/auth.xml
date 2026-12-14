@@ -44,6 +44,7 @@
   <xpath expr="//a[@t-if='reset_password_enabled']" position="replace"><a t-if="reset_password_enabled" class="btn btn-link btn-sm wah-auth-recover" tabindex="1" t-attf-href="/web/reset_password?{{ keep_query() }}">¿Olvidaste tu contraseña?</a></xpath>
  </template>
  <template id="auth_signup_form" inherit_id="auth_signup.signup" name="Crear cuenta wheel-ahorra" priority="1000">
+  <xpath expr="//div[hasclass('field-name')]" position="before"><div t-if="not token" class="mb-3"><label for="signup_goal" class="form-label">¿Qué querés hacer?</label><select id="signup_goal" name="signup_goal" class="form-select"><option value="buy" t-att-selected="signup_goal != 'sell'">Comprar productos</option><option value="sell" t-att-selected="signup_goal == 'sell'">Registrar mi comercio</option></select><small class="d-block mt-2">Al crear tu cuenta vas a continuar en la tienda o en el registro de tu local.</small></div></xpath>
   <xpath expr="//label[@for='name']" position="replace"><label for="name" class="form-label">Tu nombre</label></xpath>
   <xpath expr="//input[@name='name']" position="attributes"><attribute name="placeholder">Nombre y apellido</attribute><attribute name="autocomplete">name</attribute></xpath>
   <xpath expr="//label[@for='login']" position="replace"><label for="login" class="form-label">Correo electrónico</label></xpath>

@@ -1,5 +1,3 @@
-import math
-
 from odoo.http import request
 from odoo.addons.website_sale.controllers.main import WebsiteSale
 from odoo.addons.l10n_ar.controllers.portal import L10nARPortalAccount
@@ -38,15 +36,6 @@ class LocalCheckout(WebsiteSale):
                 l10n_latam_identification_type_id=str(request.env.ref('l10n_ar.it_Sigd').id),
                 vat='', company_name='',
             )
-        raw_cash = (kwargs.get('wah_cash_tendered') or '').strip()
-        try:
-            cash = float(raw_cash.replace(',', '.')) if raw_cash else 0.0
-            if not math.isfinite(cash) or cash < 0:
-                raise ValueError()
-            if cash and request.cart.currency_id.compare_amounts(cash, request.cart.amount_total) < 0:
-                return partner_sudo, {'invalid_fields': ['wah_cash_tendered'], 'messages': ['El efectivo indicado debe alcanzar el total del pedido.']}
-        except (ValueError, TypeError):
-            return partner_sudo, {'invalid_fields': ['wah_cash_tendered'], 'messages': ['Indicá un importe válido para preparar el cambio.']}
         notes = (kwargs.get('wah_delivery_notes') or '').strip()
         if len(notes) > 1000:
             return partner_sudo, {'invalid_fields': ['wah_delivery_notes'], 'messages': ['Las observaciones pueden tener hasta 1000 caracteres.']}
@@ -58,7 +47,6 @@ class LocalCheckout(WebsiteSale):
         if not feedback.get('invalid_fields') and not feedback.get('messages'):
             request.cart.sudo().write({
                 'wah_delivery_notes': notes,
-                'wah_cash_tendered': cash,
                 'wah_invoice_requested': invoice,
             })
         return partner, feedback

@@ -1,0 +1,1 @@
+<odoo><record id="courier_decline_company_rule" model="ir.rule"><field name="name">Rechazos: compañías habilitadas</field><field name="model_id" ref="model_wah_courier_decline"/><field name="domain_force">[('company_id','in',company_ids)]</field></record></odoo>

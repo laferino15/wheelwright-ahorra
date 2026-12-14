@@ -1,0 +1,35 @@
+<odoo>
+ <record id="cron_preparation_deadlines" model="ir.cron">
+  <field name="name">wheel-ahorra: plazos de preparación</field>
+  <field name="model_id" ref="model_wah_preparation"/>
+  <field name="state">code</field>
+  <field name="code">model._cron_wah_preparation_deadlines()</field>
+  <field name="interval_number">1</field>
+  <field name="interval_type">minutes</field>
+ </record>
+ <template id="merchant_preparation_deadline" inherit_id="wheelwright_ahorra.merchant_preparation_detail" priority="1250">
+  <xpath expr="//div[hasclass('wah-merchant-form')][1]" position="before">
+   <section t-if="preparation.state in ('received', 'preparing')" class="alert alert-info">
+    <t t-set="timing" t-value="preparation._wah_timing()"/>
+    <strong t-if="timing['late']" class="text-danger d-block">Demorado</strong>
+    <p>Inicio sugerido <strong t-esc="timing['start']"/> · Hora límite <strong t-esc="timing['deadline']"/></p>
+    <p t-if="timing['delay']">Demora informada · <t t-esc="timing['delay']"/></p>
+    <form method="post" t-att-action="'/mi-comercio/pedidos/%s/demora' % preparation.id">
+     <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+     <label for="wah-delay-reason">Motivo de la demora</label>
+     <input id="wah-delay-reason" class="form-control my-2" name="reason" required="required" minlength="5" maxlength="200"/>
+     <button type="submit" class="btn btn-outline-success">Avisar demora</button>
+    </form>
+   </section>
+  </xpath>
+ </template>
+ <template id="courier_preparation_deadline" inherit_id="wheelwright_ahorra.courier_route_detail" priority="1250">
+  <xpath expr="//article[hasclass('wah-pickup-stop')]/div[1]" position="after">
+   <p t-if="pickup['state'] in ('received', 'preparing')" class="small mb-2">
+    <strong t-if="pickup['timing']['late']" class="text-danger me-2">Demorado</strong>
+    Hora límite <t t-esc="pickup['timing']['deadline']"/>
+    <span t-if="pickup['timing']['delay']"> · Demora informada</span>
+   </p>
+  </xpath>
+ </template>
+</odoo>

@@ -1,0 +1,1 @@
+exec(compile(open("ejecutar_plazos_local.py", encoding="utf-8-sig").read(), "ejecutar_plazos_local.py", "exec"))

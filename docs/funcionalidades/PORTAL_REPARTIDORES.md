@@ -1,3 +1,5 @@
+> Actualización 19.0.3.9.0: el flujo habitual permite tomar pedidos directamente, sin asignación previa del administrador. Consultar [Toma directa y retiro conjunto](TOMA_DIRECTA_REPARTOS.md).
+
 # Mi comercio y Mi reparto
 
 Versión 19.0.3.1.0. Se conserva una compra completa con un repartidor, retiros por local y un único registro de cobro del total.

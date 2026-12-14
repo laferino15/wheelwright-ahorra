@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="notice_own_company_rule" model="ir.rule"><field name="name">Avisos: cuenta propia y compañías habilitadas</field><field name="model_id" ref="model_wah_notice"/><field name="domain_force">[('recipient_id','=',user.id),('company_id','in',company_ids)]</field></record>
+</odoo>

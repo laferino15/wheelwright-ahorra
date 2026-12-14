@@ -1,0 +1,13 @@
+# Sesiones, alta del dueño y estado de publicación
+
+Versión 19.0.3.6.0.
+
+- Las rutas de ingreso, registro y portales se sirven con Cache-Control no-store/private. Una solicitud rechazada por CSRF en esos formularios conserva HTTP 400 y no se ejecuta, pero presenta una explicación y un enlace GET para recuperar el formulario. No se desactiva la protección ni se reenvían automáticamente pedidos, cobros, contraseñas o cambios anteriores. Esto mejora la recuperación; no constituye una solución a toda causa posible de vencimiento de sesión.
+- Al crear un comercio, el administrador puede elegir una cuenta existente o completar nombre y correo del nuevo dueño. El servidor valida el correo, bloquea duplicados y crea únicamente una cuenta portal de la compañía habilitada. No acepta grupos ni contraseñas enviados por el navegador. Genera una invitación nativa que solo se muestra en el detalle administrativo antes del primer acceso. El administrador debe compartir ese enlace privado con el dueño; no se envía correo automáticamente al crear. El dueño define su contraseña mediante el flujo nativo de Odoo. No se reemplazan cuentas existentes ni se amplían sus permisos.
+- El estado de tienda muestra borrador, revisión, cambios requeridos, venta pausada, agotado o visible para comprar. Se muestra en productos de administración y comercio y al ajustar stock. El administrador puede aprobar manteniendo la pausa, aprobar y habilitar venta, habilitar un producto aprobado o pausarlo sin perder aprobación ni alterar precios y cantidades. Estas acciones requieren confirmación explícita y reutilizan los controles del modelo.
+
+Pruebas HTTP: rechazos CSRF sin efectos, enlaces de recuperación, cabeceras de caché, alta e invitación de dueño, duplicados, activación nativa con contraseña aleatoria y grupo portal, desaparición de enlace tras el primer acceso, publicación explícita, pausa, reactivación y agotado. Prueba integral anterior de pedidos, reparto, cobros y liquidaciones aprobada. Las sesiones temporales se cierran antes de eliminar sus fixtures. No se tocaron los datos de comercios reales al probar.
+
+Revisión visual del HTML generado por HTTP en una vista local temporal, sin cambiar la sesión real del navegador: alta del dueño y detalle del producto; anchura móvil de 390 px sin desbordamiento de página. Captura alta-comercio-con-dueno.jpg con cuenta ficticia eliminada.
+
+Pendientes de producción: dominio/HTTPS y enlace público válido, SMTP y recuperación por correo verificados, arranque permanente, respaldos y monitoreo. No se configuraron estas funciones de infraestructura con esta actualización.

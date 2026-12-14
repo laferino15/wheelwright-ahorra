@@ -15,3 +15,9 @@ access_wah_collection_void_manager,Anular cobro administracion,model_wah_collect
 access_wah_settlement_manager,Liquidaciones administracion,model_wah_settlement,product.group_product_manager,1,1,1,0
 access_wah_settlement_line_manager,Detalle liquidaciones administracion,model_wah_settlement_line,product.group_product_manager,1,0,0,0
 access_wah_offer_manager,Ofertas administracion,model_wah_offer,product.group_product_manager,1,1,1,1
+access_wah_notice_portal,Avisos propios portal,model_wah_notice,base.group_portal,1,0,0,0
+access_wah_notice_internal,Avisos propios internos,model_wah_notice,base.group_user,1,0,0,0
+access_wah_incident_portal,Incidencias propias portal,model_wah_incident,base.group_portal,1,0,0,0
+access_wah_incident_internal,Incidencias internas,model_wah_incident,base.group_user,1,0,0,0
+access_wah_capacity_manager,Cupos administracion,model_wah_delivery_capacity,product.group_product_manager,1,1,1,0
+access_wah_courier_decline_manager,Rechazos de repartidores administracion,model_wah_courier_decline,product.group_product_manager,1,0,0,0
