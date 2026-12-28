@@ -3,9 +3,9 @@
  <template id="home_wheelwright" name="wheel-ahorra · Inicio" inherit_id="website.homepage">
   <xpath expr="//div[@id='wrap']" position="replace">
    <div id="wrap" class="oe_structure wah-home">
-    <t t-set="wah_categories" t-value="request.env['product.public.category'].search([('website_id','in',[False,website.id]),('parent_id','=',False)], limit=5, order='sequence, id')"/>
+    <t t-set="wah_categories" t-value="request.env['product.public.category'].search([('website_id','in',[False,website.id]),('parent_id','=',False)], order='sequence, id')"/>
     <t t-set="wah_products" t-value="request.env['product.template'].browse()"/>
-    <t t-foreach="wah_categories" t-as="wah_category"><t t-set="wah_products" t-value="wah_products | request.env['product.template'].search(website.sale_product_domain() + [('public_categ_ids','child_of',wah_category.id)], limit=1, order='website_sequence, id')"/></t>
+    <t t-foreach="wah_categories[:8]" t-as="wah_category"><t t-set="wah_products" t-value="wah_products | request.env['product.template'].search(website.sale_product_domain() + [('public_categ_ids','child_of',wah_category.id)], limit=1, order='website_sequence, id')"/></t>
     <t t-set="wah_products" t-value="(wah_products | request.env['product.template'].search(website.sale_product_domain(), limit=8, order='website_sequence, id'))[:8]"/>
     <t t-set="wah_prices" t-value="wah_products._get_sales_prices(website)"/>
     <section class="wah-hero"><div class="container wah-hero-inner"><div class="wah-hero-copy"><span class="wah-eyebrow">EL VALOR DE COMPRAR CERCA</span><h1>Lo que necesitás,<br/><em>más cerca.</em></h1><p>Tus locales de siempre, ahora en un mismo lugar. Elegí productos, armá tu pedido y seguí tu compra desde tu cuenta.</p><a href="/shop" class="wah-button wah-button-yellow">Explorar la tienda <span aria-hidden="true">↗</span></a><a href="#como-comprar" class="wah-hero-secondary">Así funciona <span aria-hidden="true">→</span></a><div class="wah-hero-note"><i class="fa fa-heart-o" aria-hidden="true"/> Elegí local. Apoyá a Wheelwright.</div></div><div class="wah-hero-art"><span class="wah-art-circle"/><img src="/wheelwright_ahorra/static/src/img/compras.svg" alt="Bolsa de compras con pan y alimentos frescos"/><span class="wah-art-label">De acá.<br/><strong>Para vos.</strong></span></div></div></section>

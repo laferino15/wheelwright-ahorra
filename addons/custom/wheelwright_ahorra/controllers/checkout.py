@@ -4,6 +4,54 @@ from odoo.addons.l10n_ar.controllers.portal import L10nARPortalAccount
 
 
 class LocalCheckout(WebsiteSale):
+    def _get_search_options(self, *args, **kwargs):
+        options = super()._get_search_options(*args, **kwargs)
+        if request.website.is_view_active('website_sale.filter_products_price'):
+            # Retain the shopper's currency. The standard domain uses untaxed list_price.
+            options['wah_bounds'] = (kwargs.get('min_price', 0), kwargs.get('max_price', 0))
+            options.update(min_price=0, max_price=0)
+        return options
+
+    def _shop_lookup_products(self, options, post, search, website):
+        term, count, products = super()._shop_lookup_products(options, post, search, website)
+        if 'wah_bounds' not in options or not products:
+            return term, count, products
+
+        # Match the price rendered by website_sale, including taxes and pricelist rules.
+        currency = website.currency_id
+        prices = {
+            pid: currency.round(vals['price_reduce'])
+            for pid, vals in products._get_sales_prices(website).items()
+        }
+        low, high = min(prices.values()), max(prices.values())
+        start, end = options['wah_bounds']
+        start = start if low <= start <= high else low
+        end = end if end and low <= end <= high else high
+        if start > end:
+            start, end = low, high
+        if start > low or end < high:
+            products = products.filtered(lambda p: start <= prices[p.id] <= end)
+        # Keep the pre-pagination bounds local to this search, including empty results.
+        products = products.with_context(wah_price_bounds=(low, high, start, end))
+        return term, len(products), products
+
+    def _get_additional_shop_values(self, values, **post):
+        extra = super()._get_additional_shop_values(values, **post)
+        bounds = values['search_product'].env.context.get('wah_price_bounds')
+        if bounds:
+            low, high, start, end = bounds
+            extra.update(available_min_price=low, available_max_price=high,
+                         min_price=start, max_price=end)
+            # Odoo may have clamped the pager to the untaxed maximum.
+            if post.get('min_price') != start and start > low:
+                post['min_price'] = start
+                extra['pager'] = request.website.pager(
+                    url=self._get_shop_path(values['category']), total=values['search_count'],
+                    page=values['pager']['page']['num'], step=values['ppg'], scope=5, url_args=post,
+                )
+        return extra
+
+
     def _wah_local(self):
         return bool(request.website.wah_local_checkout and request.httprequest.path.startswith('/shop/'))
 
